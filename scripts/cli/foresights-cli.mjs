@@ -42,13 +42,13 @@ export const parseArgs = (argv) => {
     else if (arg === '--dry-run') parsed.dryRun = true;
     else if (arg === '--version' || arg === '-v') parsed.version = true;
     else if (arg === '--help' || arg === '-h') parsed.command = 'help';
-    else if (arg === '--scope') {
-      const scope = args[index + 1];
+    else if (arg === '--scope' || arg.startsWith('--scope=')) {
+      const scope = arg === '--scope' ? args[index + 1] : arg.slice('--scope='.length);
       if (!scope || !VALID_SCOPES.has(scope)) {
         throw new Error('--scope must be user, project, or local');
       }
       parsed.scope = scope;
-      index += 1;
+      if (arg === '--scope') index += 1;
     } else {
       throw new Error(`Unknown option: ${arg}`);
     }
